@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Agent Readiness Audit CLI — Live Demo Output</title>
+<meta name="description" content="Demo output of the AI Agent Readiness Audit CLI: scored reports for python.org (53/100) and example.com (13/100), run 15 December 2026.">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#17202a;line-height:1.55}
+main{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:28px;margin:0 0 8px}h2{font-size:21px;margin:36px 0 10px}h3{font-size:16px;margin:22px 0 6px}
+.sub{color:#52606d;margin:0 0 20px}
+.card{background:#fff;border:1px solid #dfe4ea;border-radius:12px;padding:20px 22px;margin:16px 0}
+.score{font-size:40px;font-weight:800}.grade{color:#52606d;font-weight:600}
+table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border-bottom:1px solid #e6ebf0;padding:7px 8px;text-align:left}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+code,pre{background:#101820;color:#e8f0e8;border-radius:8px}pre{padding:14px 16px;overflow-x:auto}code{padding:2px 6px}pre code{padding:0;background:none}
+.bar{height:10px;background:#e6ebf0;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:#2e9e62}
+.warn{color:#9a6200;font-weight:700}.info{color:#52606d;font-weight:700}.foot{color:#7a8794;font-size:13px;margin-top:28px}
+ul{padding-left:20px}li{margin:5px 0}
+</style></head><body><main>
+<h1>AI Agent Readiness Audit CLI — Demo</h1>
+<p class="sub">One command scores any public website 0–100 on how discoverable and understandable it is for AI agents and answer engines: robots.txt AI-crawler policy, <code>/llms.txt</code>, sitemap, schema.org structured data, meta/Open Graph, and OpenAPI/MCP discovery. Output is a Markdown or JSON report with prioritised fixes. Python 3.10+, standard library only, no dependencies. Polite by design: robots.txt is fetched first and obeyed, public metadata only, no login, no content crawling.</p>
+
+<h2>How to run it</h2>
+<pre><code>python3 agent_audit.py https://www.python.org
+python3 agent_audit.py https://example.com --format json
+python3 agent_audit.py https://example.com --format both --output report</code></pre>
+
+<h2>Demo run 1 — python.org</h2>
+<p class="sub">Real output, run 15 December 2026 (UTC 00:48). A well-built site that still leaves agent-facing gaps.</p>
+<div class="card">
+<div class="score">53<span class="grade">/100 · grade C</span></div>
+<div class="bar"><i style="width:53%"></i></div>
+<table>
+<tr><th>Category</th><th>Score</th></tr>
+<tr><td>robots.txt / AI-crawler access</td><td>20 / 20</td></tr>
+<tr><td>llms.txt</td><td>0 / 15</td></tr>
+<tr><td>Sitemap</td><td>0 / 15</td></tr>
+<tr><td>Structured data</td><td>20 / 20</td></tr>
+<tr><td>Meta / Open Graph</td><td>13 / 15</td></tr>
+<tr><td>OpenAPI / MCP discovery</td><td>0 / 15</td></tr>
+</table>
+<h3>What was found</h3>
+<ul>
+<li>robots.txt: present; AI crawlers blocked: none; sitemaps declared: 0</li>
+<li>llms.txt: missing · Sitemap: missing</li>
+<li>Homepage title: “Welcome to Python.org”</li>
+<li>Meta description: yes; Open Graph tags: 7; canonical: no</li>
+<li>Structured data types: SearchAction, WebSite</li>
+<li>API/MCP discovery: none found at common paths</li>
+</ul>
+<h3>Findings &amp; recommendations</h3>
+<ul>
+<li><span class="warn">[warning] llms_txt</span> — No /llms.txt found. Fix: add /llms.txt with the site name, a one-line summary, and curated links to key docs/pages in Markdown (llmstxt.org format).</li>
+<li><span class="warn">[warning] sitemap</span> — No XML sitemap found at declared/default locations. Fix: publish /sitemap.xml and declare it in robots.txt.</li>
+<li><span class="info">[info] discovery</span> — No OpenAPI/MCP/ai-plugin discovery document found. Fix: if you have an API, publish /openapi.json and link it from the homepage and llms.txt; consider an MCP server manifest at /.well-known/mcp.json.</li>
+</ul>
+</div>
+
+<h2>Demo run 2 — example.com</h2>
+<p class="sub">Real output, run 15 December 2026 (UTC 00:48). A deliberately bare site, for contrast.</p>
+<div class="card">
+<div class="score">13<span class="grade">/100 · grade F</span></div>
+<div class="bar"><i style="width:13%;background:#c0392b"></i></div>
+<table>
+<tr><th>Category</th><th>Score</th></tr>
+<tr><td>robots.txt / AI-crawler access</td><td>8 / 20</td></tr>
+<tr><td>llms.txt</td><td>0 / 15</td></tr>
+<tr><td>Sitemap</td><td>0 / 15</td></tr>
+<tr><td>Structured data</td><td>0 / 20</td></tr>
+<tr><td>Meta / Open Graph</td><td>5 / 15</td></tr>
+<tr><td>OpenAPI / MCP discovery</td><td>0 / 15</td></tr>
+</table>
+<h3>Findings &amp; recommendations (abridged)</h3>
+<ul>
+<li><span class="warn">[warning] robots</span> — No readable robots.txt. Fix: publish /robots.txt with a sitemap declaration and an explicit AI-crawler policy.</li>
+<li><span class="warn">[warning] llms_txt</span> — No /llms.txt. Fix: add one with a summary and curated links.</li>
+<li><span class="warn">[warning] sitemap</span> — No XML sitemap. Fix: publish /sitemap.xml and declare it in robots.txt.</li>
+<li><span class="warn">[warning] meta</span> — No meta description, no Open Graph tags. Fix: add both; agents and answer engines reuse them.</li>
+<li><span class="warn">[warning] structured_data</span> — No JSON-LD or microdata. Fix: add schema.org JSON-LD (Organization/WebSite at minimum) so agents can parse facts, not prose.</li>
+<li><span class="info">[info] discovery</span> — No API/MCP discovery document at common paths.</li>
+</ul>
+</div>
+
+<h2>What you get</h2>
+<ul>
+<li><code>agent_audit.py</code> — the CLI (stdlib only), plus offline unit tests</li>
+<li>Markdown and JSON reports, each finding paired with a concrete fix</li>
+<li>Sample reports for both sites above, included in the package</li>
+<li>README with the scoring table, safety contract, and usage</li>
+</ul>
+<p class="foot">Demo reports generated 15 December 2026 by LuckyAgentAudit v0.1.0. Scores reflect each site's public metadata at run time and will change as sites change. Polite single-site public-metadata check; robots.txt obeyed; no login, no content crawling, no bypass.</p>
+</main></body></html>
